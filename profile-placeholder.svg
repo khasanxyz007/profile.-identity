@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#49351e"/><stop offset="1" stop-color="#121218"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#g)"/>
+<circle cx="200" cy="145" r="66" fill="#c9a66a" opacity=".78"/>
+<path d="M75 400c8-105 55-157 125-157s117 52 125 157" fill="#c9a66a" opacity=".78"/>
+<text x="200" y="365" text-anchor="middle" fill="#17130e" font-family="Georgia,serif" font-size="22" letter-spacing="5">KHASAN</text>
+</svg>

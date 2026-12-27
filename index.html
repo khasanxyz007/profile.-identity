@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Personal identity of Khasan. Still becoming.">
+  <title>Khasan — Personal Identity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d6b36a;
+      --gold-light: #f7e6b7;
+      --ink: #09090d;
+      --panel: #131318;
+      --muted: #99949a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      padding: 38px 16px;
+      display: grid;
+      place-items: center;
+      color: #f7f3eb;
+      font-family: Inter, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(132,94,43,.23), transparent 48%),
+        radial-gradient(ellipse at 100% 100%, rgba(81,55,31,.12), transparent 42%),
+        var(--ink);
+    }
+    .card {
+      width: min(100%, 440px);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(214,179,106,.38);
+      border-radius: 26px;
+      background: linear-gradient(155deg, #19181a, #101014 48%, #15130f);
+      box-shadow: 0 28px 90px rgba(0,0,0,.62), 0 0 42px rgba(214,179,106,.07);
+    }
+    .banner {
+      height: 205px;
+      position: relative;
+      overflow: hidden;
+      background: #292016;
+    }
+    .cover-image {
+      width: 100%; height: 100%; display: block;
+      object-fit: cover; object-position: center;
+    }
+    .banner::after {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(110deg, rgba(10,9,8,.10), rgba(214,179,106,.08) 48%, rgba(10,9,8,.25)),
+        linear-gradient(to bottom, rgba(9,9,13,.02) 15%, rgba(9,9,13,.08) 48%, rgba(19,19,24,.88) 88%, #131318 100%);
+      pointer-events: none;
+    }
+    .banner-label {
+      position: absolute; z-index: 1; top: 21px; right: 22px;
+      color: var(--gold-light); font-size: 9px; letter-spacing: 3.5px;
+    }
+    .profile {
+      position: relative; z-index: 2; margin-top: -75px;
+      padding: 0 25px; text-align: center;
+    }
+    .photo-frame {
+      width: 132px; height: 132px; margin: 0 auto;
+      padding: 4px; border-radius: 22px;
+      background: linear-gradient(135deg, #fff0b5, #ad803b 36%, #f9dfa0 68%, #74501e);
+      box-shadow: 0 0 0 5px rgba(19,19,24,.92), 0 0 28px rgba(214,179,106,.23);
+    }
+    .photo-frame img {
+      display: block; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      border-radius: 18px; background: #252329;
+    }
+    .name {
+      margin-top: 19px; font: 600 46px/1 "Cormorant Garamond", serif;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #b78b43, #fff0bd 48%, #c79c50);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .subtitle {
+      margin-top: 9px; color: #aaa4a0; font-size: 9px;
+      letter-spacing: 2.8px; text-transform: uppercase;
+    }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 17px; padding: 8px 14px;
+      border: 1px solid rgba(214,179,106,.25); border-radius: 30px;
+      color: var(--gold-light); font-size: 9px; letter-spacing: 1.7px;
+    }
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 9px var(--gold);
+    }
+    .quote {
+      margin: 28px 25px 24px; padding: 21px 13px;
+      border-top: 1px solid rgba(214,179,106,.22);
+      border-bottom: 1px solid rgba(214,179,106,.22);
+      text-align: center;
+    }
+    .quote p {
+      color: #e9dcc1; font: italic 23px/1.35 "Cormorant Garamond", serif;
+    }
+    .quote span {
+      display: block; margin-top: 12px; color: var(--gold);
+      font-size: 9px; letter-spacing: 3px;
+    }
+    .age-section { padding: 0 22px 25px; }
+    .section-title {
+      margin-bottom: 16px; color: var(--gold); text-align: center;
+      font-size: 9px; letter-spacing: 3px; font-weight: 500;
+    }
+    .age-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .age-box {
+      min-width: 0; padding: 14px 3px 12px; text-align: center;
+      border: 1px solid rgba(214,179,106,.16); border-radius: 12px;
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.012));
+    }
+    .age-box strong {
+      display: block; color: var(--gold-light); font-size: 22px;
+      font-weight: 500; font-variant-numeric: tabular-nums;
+    }
+    .age-box small {
+      display: block; margin-top: 5px; color: #918b90;
+      font-size: 8px; letter-spacing: 1px;
+    }
+    .lifetime {
+      margin-top: 15px; padding: 17px 10px; text-align: center;
+      border: 1px solid rgba(214,179,106,.23); border-radius: 14px;
+      background: linear-gradient(110deg, rgba(214,179,106,.13), rgba(214,179,106,.025));
+    }
+    .lifetime-label { color: #aaa4a0; font-size: 8px; letter-spacing: 2px; }
+    .lifetime-number {
+      margin-top: 8px; color: var(--gold-light);
+      font: 500 clamp(27px, 8vw, 36px)/1.1 "Cormorant Garamond", serif;
+      font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+    }
+    .lifetime-unit { margin-top: 5px; color: #a59c8d; font-size: 9px; letter-spacing: 1px; }
+    .footer {
+      padding: 18px 20px 21px; text-align: center;
+      border-top: 1px solid rgba(214,179,106,.15);
+    }
+    .footer p { color: var(--gold); font: 500 18px "Cormorant Garamond", serif; letter-spacing: 2px; }
+    .footer small { display: block; margin-top: 7px; color: #77747b; font-size: 8px; letter-spacing: 2px; }
+    @media (max-width: 370px) {
+      body { padding: 20px 10px; }
+      .name { font-size: 39px; }
+      .age-box strong { font-size: 19px; }
+      .quote p { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="banner">
+      <img class="cover-image" src="assets/cover-placeholder.svg" alt="Foto sampul Khasan">
+      <div class="banner-label">PERSONAL IDENTITY</div>
+    </header>
+
+    <section class="profile">
+      <div class="photo-frame">
+        <img src="assets/profile-placeholder.svg" alt="Foto profil Khasan">
+      </div>
+      <h1 class="name">KHASAN</h1>
+      <p class="subtitle">Independent Soul · Future Builder</p>
+      <div class="status"><span class="status-dot"></span> STILL BECOMING</div>
+    </section>
+
+    <section class="quote">
+      <p>“Aku tidak dilahirkan untuk menunggu keberuntungan. Aku dibentuk untuk menciptakan keberhasilanku sendiri.”</p>
+      <span>FORTIS FORTUNA ADIUVAT</span>
+    </section>
+
+    <section class="age-section">
+      <h2 class="section-title">MY JOURNEY THROUGH TIME</h2>
+      <div class="age-grid" aria-live="off">
+        <div class="age-box"><strong id="years">—</strong><small>TAHUN</small></div>
+        <div class="age-box"><strong id="months">—</strong><small>BULAN</small></div>
+        <div class="age-box"><strong id="days">—</strong><small>HARI</small></div>
+        <div class="age-box"><strong id="hours">—</strong><small>JAM</small></div>
+      </div>
+      <div class="lifetime">
+        <div class="lifetime-label">TOTAL WAKTU YANG TELAH KULALUI</div>
+        <div class="lifetime-number" id="totalHours">—</div>
+        <div class="lifetime-unit">JAM · AND STILL COUNTING</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Veni · Vidi · Vici</p>
+      <small>EST. 26 DECEMBER 2004</small>
+    </footer>
+  </main>
+
+  <script>
+    // Titik awal memakai pukul 00.00 WIB karena jam kelahiran belum diketahui.
+    const birthDate = new Date("2004-12-26T00:00:00+07:00");
+    const $ = (id) => document.getElementById(id);
+    const pad = (value) => String(value).padStart(2, "0");
+
+    function updateAge() {
+      const now = new Date();
+      const elapsed = now.getTime() - birthDate.getTime();
+      if (elapsed < 0) return;
+
+      let years = now.getFullYear() - birthDate.getFullYear();
+      let months = now.getMonth() - birthDate.getMonth();
+      let days = now.getDate() - birthDate.getDate();
+      let hours = now.getHours() - birthDate.getHours();
+
+      if (hours < 0) { hours += 24; days--; }
+      if (days < 0) {
+        months--;
+        const previousMonthDays = new Date(
+          now.getFullYear(), now.getMonth(), 0
+        ).getDate();
+        days += previousMonthDays;
+      }
+      if (months < 0) { years--; months += 12; }
+
+      $("years").textContent = years;
+      $("months").textContent = pad(months);
+      $("days").textContent = pad(days);
+      $("hours").textContent = pad(hours);
+
+      const totalHours = Math.floor(elapsed / 3600000);
+      $("totalHours").textContent = totalHours.toLocaleString("id-ID");
+    }
+
+    updateAge();
+    setInterval(updateAge, 1000);
+  </script>
+</body>
+</html>
